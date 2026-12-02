@@ -4,13 +4,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageVersion Include="Binternal" Version="1.0.1" />
+    <PackageVersion Include="Binternal" Version="1.0.3" />
     <PackageVersion Include="CSharpier.MsBuild" Version="1.2.1" />
     <PackageVersion Include="Microsoft.Build.Framework" Version="17.14.28" />
     <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="17.14.28" />
     <PackageVersion Include="Mono.Cecil" Version="0.11.6" />
-    <PackageVersion Include="PolyShim" Version="2.11.0" />
-    <PackageVersion Include="PowerKit" Version="2.0.0" />
+    <PackageVersion Include="PolyShim" Version="2.17.0" />
+    <PackageVersion Include="PowerKit" Version="2.5.0" />
     <PackageVersion Include="QuickJson" Version="2.0.0" />
     <PackageVersion Include="Ressy" Version="2.0.0" />
   </ItemGroup>
