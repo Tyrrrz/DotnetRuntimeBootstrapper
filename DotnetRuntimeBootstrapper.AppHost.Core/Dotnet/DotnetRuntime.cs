@@ -69,8 +69,7 @@ internal partial class DotnetRuntime
                 );
         }
 
-        var json =
-            Json.TryParse(File.ReadAllText(runtimeConfigFilePath))
+        var json = Json.TryParse(File.ReadAllText(runtimeConfigFilePath))
             ?? throw new InvalidOperationException(
                 $"Failed to parse runtime configuration at '{runtimeConfigFilePath}'."
             );

@@ -6,16 +6,13 @@
   >
     <PropertyGroup>
       <BootstrapperVariant Condition="'$(BootstrapperVariant)' == '' AND '$(OutputType)' == 'Exe'"
-        >CLI</BootstrapperVariant
-      >
+        >CLI</BootstrapperVariant>
       <BootstrapperVariant
         Condition="'$(BootstrapperVariant)' == '' AND '$(OutputType)' == 'WinExe'"
-        >GUI</BootstrapperVariant
-      >
+        >GUI</BootstrapperVariant>
       <BootstrapperVariant Condition="'$(BootstrapperVariant)' == ''">GUI</BootstrapperVariant>
       <BootstrapperPromptRequired Condition="'$(BootstrapperPromptRequired)' == ''"
-        >true</BootstrapperPromptRequired
-      >
+        >true</BootstrapperPromptRequired>
     </PropertyGroup>
 
     <BootstrapperTask
@@ -29,16 +26,13 @@
   <Target Name="DotnetRuntimeBootstrapper_CreateBootstrapperAfterPublish" AfterTargets="Publish">
     <PropertyGroup>
       <BootstrapperVariant Condition="'$(BootstrapperVariant)' == '' AND '$(OutputType)' == 'Exe'"
-        >CLI</BootstrapperVariant
-      >
+        >CLI</BootstrapperVariant>
       <BootstrapperVariant
         Condition="'$(BootstrapperVariant)' == '' AND '$(OutputType)' == 'WinExe'"
-        >GUI</BootstrapperVariant
-      >
+        >GUI</BootstrapperVariant>
       <BootstrapperVariant Condition="'$(BootstrapperVariant)' == ''">GUI</BootstrapperVariant>
       <BootstrapperPromptRequired Condition="'$(BootstrapperPromptRequired)' == ''"
-        >true</BootstrapperPromptRequired
-      >
+        >true</BootstrapperPromptRequired>
     </PropertyGroup>
 
     <BootstrapperTask

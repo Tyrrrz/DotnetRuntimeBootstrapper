@@ -20,20 +20,17 @@ public partial class BootstrapperConfiguration
             .GetExecutingAssembly()
             .GetManifestResourceString(nameof(BootstrapperConfiguration));
 
-        var json =
-            Json.TryParse(data)
+        var json = Json.TryParse(data)
             ?? throw new InvalidOperationException(
                 "Failed to parse bootstrapper configuration. Ensure the embedded resource contains valid JSON."
             );
 
-        var targetFileName =
-            json.TryGetChild(nameof(TargetFileName))?.TryGetString()
+        var targetFileName = json.TryGetChild(nameof(TargetFileName))?.TryGetString()
             ?? throw new InvalidOperationException(
                 $"Failed to read '{nameof(TargetFileName)}' from bootstrapper configuration."
             );
 
-        var isPromptRequired =
-            json.TryGetChild(nameof(IsPromptRequired))?.TryGetBool()
+        var isPromptRequired = json.TryGetChild(nameof(IsPromptRequired))?.TryGetBool()
             ?? throw new InvalidOperationException(
                 $"Failed to read '{nameof(IsPromptRequired)}' from bootstrapper configuration."
             );

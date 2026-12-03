@@ -45,38 +45,38 @@ internal class DotnetRuntimePrerequisite(DotnetRuntime runtime) : IPrerequisite
 
         // Find the installer download URL applicable for the current system
         return Json
-                // Find the list of files for the latest release
-                .TryParse(manifest)
-                ?.TryGetChild("releases")
-                ?.TryGetChild(0)
-                ?.TryGetChild(
-                    runtime switch
-                    {
-                        { IsWindowsDesktop: true } => "windowsdesktop",
-                        { IsAspNet: true } => "aspnetcore-runtime",
-                        _ => "runtime",
-                    }
+            // Find the list of files for the latest release
+            .TryParse(manifest)
+            ?.TryGetChild("releases")
+            ?.TryGetChild(0)
+            ?.TryGetChild(
+                runtime switch
+                {
+                    { IsWindowsDesktop: true } => "windowsdesktop",
+                    { IsAspNet: true } => "aspnetcore-runtime",
+                    _ => "runtime",
+                }
+            )
+            ?.TryGetChild("files")
+            ?.EnumerateChildren()
+            // Filter by processor architecture
+            .Where(f =>
+                string.Equals(
+                    f.TryGetChild("rid")?.TryGetString(),
+                    "win-" + OperatingSystemEx.ProcessorArchitecture.GetMoniker(),
+                    StringComparison.OrdinalIgnoreCase
                 )
-                ?.TryGetChild("files")
-                ?.EnumerateChildren()
-                // Filter by processor architecture
-                .Where(f =>
-                    string.Equals(
-                        f.TryGetChild("rid")?.TryGetString(),
-                        "win-" + OperatingSystemEx.ProcessorArchitecture.GetMoniker(),
-                        StringComparison.OrdinalIgnoreCase
-                    )
+            )
+            // Filter by file type
+            .Where(f =>
+                string.Equals(
+                    f.TryGetChild("name")?.TryGetString()?.Pipe(Path.GetExtension),
+                    ".exe",
+                    StringComparison.OrdinalIgnoreCase
                 )
-                // Filter by file type
-                .Where(f =>
-                    string.Equals(
-                        f.TryGetChild("name")?.TryGetString()?.Pipe(Path.GetExtension),
-                        ".exe",
-                        StringComparison.OrdinalIgnoreCase
-                    )
-                )
-                .Select(f => f.TryGetChild("url")?.TryGetString())
-                .FirstOrDefault()
+            )
+            .Select(f => f.TryGetChild("url")?.TryGetString())
+            .FirstOrDefault()
             ?? throw new InvalidOperationException(
                 "Failed to resolve the download URL for the required .NET runtime. "
                     + $"Please try to download ${DisplayName} manually "

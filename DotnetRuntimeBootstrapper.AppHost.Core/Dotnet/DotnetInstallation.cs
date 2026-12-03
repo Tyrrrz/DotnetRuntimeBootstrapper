@@ -32,8 +32,7 @@ internal static class DotnetInstallation
         // Environment.GetFolderPath(ProgramFiles) does not return the correct path
         // if the apphost is running in x86 mode on an x64 system, so we rely
         // on an environment variable instead.
-        var programFilesDirPath =
-            Environment.GetEnvironmentVariable("PROGRAMFILES")
+        var programFilesDirPath = Environment.GetEnvironmentVariable("PROGRAMFILES")
             ?? Environment.GetEnvironmentVariable("ProgramW6432")
             ?? Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
 
