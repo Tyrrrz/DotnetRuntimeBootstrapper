@@ -211,7 +211,7 @@ You can override the default value (which is inferred from the `<TargetFramework
 
   <PropertyGroup>
     <!-- Specify target runtime version explicitly -->
-    <RuntimeFrameworkVersion>8.0.1</RuntimeFrameworkVersion>
+    <RuntimeFrameworkVersion>11.0.1</RuntimeFrameworkVersion>
   </PropertyGroup>
 
   <ItemGroup>
